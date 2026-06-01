@@ -1,0 +1,58 @@
+@baseUrl = http://localhost/api/v1
+@token = paste-token-here
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "full_name": "Learning User",
+  "email": "learning@example.com",
+  "password": "Learning123!"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "DemoPass123!"
+}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List vehicles
+GET {{baseUrl}}/vehicles
+Authorization: Bearer {{token}}
+
+### Create vehicle
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "make": "Honda",
+  "model": "Civic",
+  "year": 2022,
+  "registration_number": "LAB-100",
+  "color": "Silver",
+  "status": "available",
+  "notes": "Created from REST client sample."
+}
+
+### Update vehicle
+PUT {{baseUrl}}/vehicles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "maintenance",
+  "notes": "Moved into scheduled maintenance."
+}
+
+### Delete vehicle
+DELETE {{baseUrl}}/vehicles/1
+Authorization: Bearer {{token}}
